@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+<meta charset="UTF-8">
+<title>&#8377;100 UPI Reward</title>
+<style>
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 25px 0;
+  }
+  .container {
+    background: white;
+    width: 360px;
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.11);
+    padding-bottom: 40px;
+    min-height: 750px;
+    position: relative;
+  }
+  .header {
+    background: linear-gradient(180deg, #fc64a6, #ffb3db 90%);
+    border-radius: 20px 20px 0 0;
+    padding: 25px 0 18px;
+    text-align: center;
+    color: #222;
+    font-weight: 800;
+    font-size: 28px;
+  }
+  .header-logo {
+    width: 50px;
+    height: 50px;
+    background: #fff0f9;
+    border-radius: 50%;
+    line-height: 50px;
+    font-weight: 900;
+    font-size: 32px;
+    color: #fc64a6;
+    margin: 0 auto 12px;
+    border: 3px solid #fc64a6;
+    user-select: none;
+  }
+  .subheader {
+    padding: 18px 15px 20px;
+    font-weight: 600;
+    font-size: 17px;
+    text-align: center;
+    color: #212121;
+  }
+  .telegram-btn {
+    width: 80%;
+    height: 80px;
+    margin: 15px auto 0 auto;
+    background: #21b36b;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(25,182,107,0.38);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .telegram-btn.disabled {
+    background: #9ccfbb;
+    cursor: not-allowed;
+  }
+  .telegram-btn.joined {
+    background: #e0e0e0;
+    color: #424242;
+    font-weight: 700;
+    font-size: 18px;
+    width: 58%;
+    height: 40px;
+    cursor: default;
+    padding: 0;
+    letter-spacing: normal;
+  }
+  .telegram-btn .icon {
+    background: white;
+    color: #21b36b;
+    border-radius: 50%;
+    width: 33px;
+    height: 33px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 15px;
+    box-shadow: 0 1px 3px rgba(33,179,107,0.12);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  #claim-btn {
+    background: black;
+    margin: 30px auto 10px auto;
+    width: 96%;
+    letter-spacing: 2.8px;
+    font-size: 24px;
+    height: 60px;
+    font-weight: 700;
+    border-radius: 14px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.9);
+    transition: background 0.3s ease;
+    text-transform: uppercase;
+    color: white;
+  }
+  #claim-btn.enabled {
+    background: #21b36b;
+    box-shadow: 0 4px 14px rgba(33,179,107,0.95);
+  }
+  #message {
+    margin: 10px auto 0 auto;
+    width: 96%;
+    text-align: center;
+    font-weight: 700;
+    color: #d40000;
+    user-select: none;
+    min-height: 24px;
+  }
+  #claim-page {
+    display: none;
+    padding: 20px 20px 0 20px;
+    text-align: center;
+  }
+  #claim-page .header-logo {
+    margin-bottom: 10px;
+    border-color: #4f6ef7;
+    color: #4f6ef7;
+    background: #e3e9ff;
+  }
+  #claim-page h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4f6ef7;
+    margin: 0 0 24px;
+    user-select: none;
+  }
+  #upi-input {
+    width: 96%;
+    padding: 14px 12px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 1.9px solid #4f6ef7;
+    font-family: monospace;
+    margin-bottom: 14px;
+  }
+  #withdraw-btn {
+    width: 96%;
+    padding: 16px 0;
+    background: #4f6ef7;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 1.6px;
+    transition: background 0.3s ease;
+  }
+  #withdraw-btn:hover:not(:disabled) {
+    background: #3549c1;
+  }
+  #withdraw-btn:disabled {
+    background: #aeb2eb;
+    cursor: not-allowed;
+  }
+</style>
+
+</head><body>
+  <div class="container" role="main">
+    <div class="header">
+      <div class="header-logo">&#8377;</div>
+      <h1>&#8377;100</h1>
+    </div>
+    <div class="subheader">Please Inder Upi ID And Claim &#8377;100 UPI</div>
+
+    <div id="button-container"></div>
+
+    <button id="claim-btn">CLAIM REWARD &#127873;</button>
+
+    <div id="message" aria-live="polite"></div>
+
+    <div id="claim-page" role="region" aria-label="Claim and Withdrawal Section">
+      <div class="header-logo" aria-hidden="true">&#8377;</div>
+      <h2>&#8377;100 Win Now</h2>
+      <input type="text" id="upi-input" placeholder="Enter your UPI ID (example@bank)" autocomplete="off" aria-required="true">
+      <button id="withdraw-btn" disabled>WITHDRAW &#8377;100</button>
+    </div>
+  </div>
+
+<script>
+  const channels = [
+    "https://t.me/+7965RUCZOPU2NTU1",
+    "https://t.me/+nwUrmYeYpEw1YWM1",
+      "https://t.me/+Og7MZQH3liVmZmJl",
+    "https://t.me/+rbrPUAWyQfg4NmRl",
+    "https://t.me/+0qPg7Sclgls5NWE1",
+        "https://t.me/fast_earning_077",
+        "https://t.me/+WSXezSR89iM5YmI1",
+        "https://t.me/+4tkGaJarr7gwMTNl",
+    "https://t.me/+DvHjsSwDZ8YyOGFl",
+   
+  ];
+
+  let joinedChannelsCount = 0;
+  const totalChannels = channels.length;
+  const joined = new Array(totalChannels).fill(false);
+
+  const buttonContainer = document.getElementById("button-container");
+  const claimBtn = document.getElementById("claim-btn");
+  const message = document.getElementById("message");
+  const claimPage = document.getElementById("claim-page");
+  const upiInput = document.getElementById("upi-input");
+  const withdrawBtn = document.getElementById("withdraw-btn");
+
+  const telegramSvg = `
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="white"/>
+      <path d="M17.77 7.29791L16.082 16.2466C15.9574 16.9009 15.5712 17.0607 15.028 16.769L12.2385 14.6119L10.9087 15.8707C10.7722 16.0072 10.6582 16.1212 10.3976 16.1212L10.5916 13.4126L15.6614 8.9563C15.8806 8.76494 15.6228 8.65494 15.3454 8.8463L8.7524 13.0754L6.12136 12.2568C5.47694 12.0598 5.46477 11.6347 6.29716 11.3421L16.9026 7.58873C17.4269 7.40119 17.8675 7.67781 17.77 7.29791Z" fill="#21b36b"/>
+    `;
+
+  function createButtons() {
+    buttonContainer.innerHTML = "";
+    channels.forEach((url, index) => {
+      const btn = document.createElement("button");
+      btn.className = "telegram-btn";
+      btn.innerHTML = `<span class="icon">${telegramSvg} JOIN TELEGRAM`;
+      btn.setAttribute("type", "button");
+      btn.addEventListener("click", () => toggleJoin(index, btn, url));
+      buttonContainer.appendChild(btn);
+    });
+  }
+
+  function toggleJoin(index, btn, url) {
+    if (!joined[index]) {
+      joined[index] = true;
+      joinedChannelsCount++;
+      btn.classList.add("joined");
+      btn.textContent = "JOINED";
+      const iconSpan = document.createElement("span");
+      iconSpan.classList.add("icon");
+      iconSpan.innerHTML = telegramSvg;
+      btn.prepend(iconSpan);
+      window.open(url, "_blank"); // Redirect user to telegram channel in new tab
+    }
+    updateClaimState();
+  }
+
+  function updateClaimState() {
+    if (joinedChannelsCount === totalChannels) {
+      claimBtn.disabled = false;
+      claimBtn.classList.add("enabled");
+      message.textContent = "";
+    } else {
+      claimBtn.disabled = false;
+      claimBtn.classList.remove("enabled");
+      message.textContent = "";
+    }
+  }
+
+  claimBtn.addEventListener("click", () => {
+    if (joinedChannelsCount === totalChannels) {
+      buttonContainer.style.display = "none";
+      claimBtn.style.display = "none";
+      message.textContent = "";
+      claimPage.style.display = "block";
+    } else {
+      message.textContent = "Join all channels first and then click CLAIM REWARD &#127873;";
+    }
+  });
+
+  upiInput.addEventListener("input", () => {
+    withdrawBtn.disabled = !validateUPI(upiInput.value.trim());
+  });
+
+  withdrawBtn.addEventListener("click", () => {
+    withdrawBtn.disabled = true;
+    upiInput.disabled = true;
+    alert("Withdrawal successful! &#8377;100 will be credited to your account within 24 hours.");
+  });
+
+  function validateUPI(upi) {
+    return /^[\w.-]+@[\w.-]+$/.test(upi);
+  }
+
+  createButtons();
+  updateClaimState();
+</script>
+
+</body></html>
